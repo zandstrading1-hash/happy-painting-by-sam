@@ -812,3 +812,60 @@ html:not(.js) .quote-text span { color: var(--ink); }
 /* Photos the client added from the dashboard, below any spot on a page */
 .x-photos { display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0; }
 .x-photos img { flex: 1 1 240px; min-width: 0; max-width: 100%; height: auto; max-height: 460px; object-fit: cover; border-radius: 14px; }
+
+/* ---------- Sections and blocks the client added from the dashboard ---------- */
+/* The dashboard's frame.js and tools/page_edits.py both write this markup. */
+.x-gone { display: none !important; }
+.x-sec { background: var(--paper); color: var(--text); padding: clamp(70px, 9vw, 120px) 0; }
+.x-sec[data-style="tint"] { background: var(--cream); }
+.x-sec[data-style="dark"] { background: var(--ink); color: var(--cream); }
+.x-sec[data-style="brand"] { background: var(--teal); color: var(--ink); }
+.x-sec[data-style="accent"] { background: var(--orange); color: var(--ink); }
+.x-wrap { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 clamp(18px, 4vw, 40px); }
+.x-cols { display: grid; gap: clamp(28px, 4vw, 64px); align-items: center; }
+.x-sec[data-cols="2"] .x-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.x-sec[data-cols="3"] .x-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
+.x-col { min-width: 0; }
+.x-blocks { margin: 28px 0; }
+.x-b { margin: 0 0 1.1em; }
+.x-col > .x-b:last-child, .x-blocks > .x-b:last-child { margin-bottom: 0; }
+.x-h { color: inherit; max-width: 18ch; }
+h3.x-h { font-size: clamp(1.35rem, 2.3vw, 1.85rem); line-height: 1.1; letter-spacing: -.02em; margin-bottom: .5em; max-width: none; }
+.x-p { max-width: 42em; }
+.x-sec[data-style="dark"] .x-p { color: var(--muted-light); }
+.x-btns { margin-top: 1.6em; }
+.x-btn {
+  --bg: var(--orange); --fg: var(--ink); --hbg: var(--ink); --hfg: var(--cream);
+  position: relative; isolation: isolate; overflow: hidden;
+  display: inline-flex; align-items: center; justify-content: center; gap: .55em;
+  padding: .95em 1.6em; border-radius: 999px; font-family: var(--body); font-weight: 700; font-size: 1rem; line-height: 1;
+  background: var(--bg); color: var(--fg); transition: color .35s ease; white-space: nowrap; max-width: 100%;
+}
+.x-btn::before {
+  content: ""; position: absolute; inset: -2px; z-index: -1; background: var(--hbg);
+  border-radius: 45% 55% 0 0 / 60% 60% 0 0; transform: translateY(102%);
+  transition: transform .55s var(--ease), border-radius .55s var(--ease);
+}
+.x-btn:hover::before, .x-btn:focus-visible::before { transform: translateY(0); border-radius: 0; }
+.x-btn:hover, .x-btn:focus-visible { color: var(--hfg); }
+.x-btn--outline { --bg: transparent; --fg: currentColor; box-shadow: inset 0 0 0 1.5px currentColor; }
+.x-sec[data-style="dark"] .x-btn, .services .x-btn, .promise .x-btn, .area:not(.area--light) .x-btn { --hbg: var(--cream); --hfg: var(--ink); }
+.x-sec[data-style="accent"] .x-btn--solid { --bg: var(--ink); --fg: var(--cream); --hbg: var(--cream); --hfg: var(--ink); }
+.x-img img, .x-gallery img { width: 100%; height: auto; border-radius: var(--r-md); object-fit: cover; }
+.x-img img { max-height: 640px; }
+.x-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.x-gallery img { aspect-ratio: 4 / 3; }
+.x-list li { display: flex; gap: .6em; align-items: flex-start; font-weight: 600; line-height: 1.35; margin: 0 0 .7em; }
+.x-list li::before { content: ""; flex: none; width: 20px; height: 20px; margin-top: 1px; border-radius: 50%; background: var(--teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%230a0b0d' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 14px no-repeat; }
+.x-sec[data-style="brand"] .x-list li::before { background-color: var(--cream); }
+.x-quote { font-family: var(--display); font-weight: 700; font-size: clamp(1.5rem, 3vw, 2.4rem); line-height: 1.15; letter-spacing: -.02em; }
+.x-quote p { margin: 0 0 .5em; }
+.x-quote cite { display: block; font-family: var(--body); font-size: 1rem; font-style: normal; font-weight: 600; letter-spacing: 0; opacity: .75; }
+.x-quote cite:not(:empty)::before { content: "\2014\00a0"; }
+.x-video { position: relative; aspect-ratio: 16 / 9; border-radius: var(--r-md); overflow: hidden; background: var(--ink); }
+.x-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.x-hr { border: 0; border-top: 2px solid currentColor; opacity: .2; margin: 2em 0; }
+@media (max-width: 760px) {
+  .x-sec[data-cols] .x-cols { grid-template-columns: minmax(0, 1fr); }
+  .x-btn { white-space: normal; text-align: center; }
+}
