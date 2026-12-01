@@ -460,7 +460,7 @@
 
   // every project photo on the page opens in the viewer
   const lb = $('.lightbox');
-  const zoomables = $$('.shot img, .pcard img, .svc-pic img, .teaser-grid img, .sd-media img, .ai-media img, .x-photos img');
+  const zoomables = $$('.shot img, .pcard img, .svc-pic img, .teaser-grid img, .sd-media img, .ai-media img, .x-photos img, .x-img img, .x-gallery img');
   if (lb && zoomables.length) {
     const lbImg = $('.lb-fig img', lb), lbCap = $('.lb-fig figcaption', lb), lbCount = $('.lb-count', lb);
     let lbList = [], lbIdx = 0, lbReturn = null, sx = null;
@@ -479,7 +479,7 @@
       lbImg.style.animation = 'none'; void lbImg.offsetWidth; lbImg.style.animation = '';
     };
     const lbOpen = img => {
-      lbList = zoomables.filter(x => !x.closest('.is-hidden'));
+      lbList = zoomables.filter(x => !x.closest('.is-hidden, .x-gone'));
       lbReturn = document.activeElement;
       lb.hidden = false;
       root.style.overflow = 'hidden';

@@ -149,9 +149,9 @@
     {
       "id": "everything",
       "title": "Everything else",
-      "help": "Every other heading, button, menu item and photo on the site, plus any photos you add. Change them by clicking them in Edit on page.",
+      "help": "Every other heading, button, link, menu item and photo on the site, plus the sections and blocks you add, move or delete. Change them in Edit on page.",
       "fields": [
-        { "path": "free", "label": "Other text and photos", "type": "free" }
+        { "path": "free", "label": "Page layout, text and photos", "type": "free" }
       ]
     }
   ]
