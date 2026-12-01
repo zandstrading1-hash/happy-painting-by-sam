@@ -36,7 +36,8 @@ KEY = re.compile(r'^[kpes][0-9a-f]{10}(-\d{1,3})?$')
 STYLES = ('light', 'tint', 'dark', 'brand', 'accent')
 YOUTUBE = re.compile(r'(?:youtube\.com/(?:watch\?(?:[^#]*&)?v=|embed/|shorts/|live/)|youtu\.be/)([A-Za-z0-9_-]{11})')
 VIMEO = re.compile(r'vimeo\.com/(?:video/)?(\d{6,12})')
-MARK = re.compile('\ue000(\\d+|end)\ue001')
+# Section boundaries while reassembling a page. Client text is HTML-escaped, so it can't contain these.
+MARK = re.compile(r'<!--x-sec:(\d+|end)-->')
 
 
 class Node:
@@ -237,7 +238,7 @@ def mark_page(doc, page, free):
     texts, imgs, adds = free.get('text', {}), free.get('img', {}), free.get('add', {})
     hide, hrefs, blocks = free.get('hide', {}), free.get('href', {}), free.get('blocks', {})
     customs, layout = free.get('sections', {}), (free.get('layout') or {}).get(page)
-    assert '\ue000' not in doc
+    assert '<!--x-sec:' not in doc
     scan = Scan(doc)
     seen = {}
     edits = []  # (start, end, replacement); never overlapping
@@ -332,8 +333,8 @@ def mark_page(doc, page, free):
     # A new section order: mark where each section's stretch of the page starts, then reassemble.
     if secs and layout:
         starts = [main.tag_end] + [n.end for n in secs[:-1]]
-        edits += [(p, p, f'\ue000{i}\ue001') for i, p in enumerate(starts)]
-        edits.append((secs[-1].end, secs[-1].end, '\ue000end\ue001'))
+        edits += [(p, p, f'<!--x-sec:{i}-->') for i, p in enumerate(starts)]
+        edits.append((secs[-1].end, secs[-1].end, '<!--x-sec:end-->'))
 
     out, last = [], len(doc)
     # Same-position inserts keep their order: sort is stable and we build back to front.
@@ -344,7 +345,7 @@ def mark_page(doc, page, free):
         last = s
     out.append(doc[:last])
     out = ''.join(reversed(out))
-    if '\ue000' not in out:
+    if '<!--x-sec:' not in out:
         return out
     bits = MARK.split(out)  # prefix, '0', stretch, '1', stretch, ..., 'end', rest of the page
     stretches = dict(zip(sec_keys, bits[2:-2:2]))
