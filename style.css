@@ -817,6 +817,8 @@ html:not(.js) .quote-text span { color: var(--ink); }
 /* The dashboard's frame.js and tools/page_edits.py both write this markup. */
 .x-gone { display: none !important; }
 .x-sec { background: var(--paper); color: var(--text); padding: clamp(70px, 9vw, 120px) 0; }
+/* First on the page: clear the fixed header. */
+main > .x-sec:first-child, main > .x-gone:first-child + .x-sec { padding-top: calc(var(--header-h) + clamp(50px, 7vw, 90px)); }
 .x-sec[data-style="tint"] { background: var(--cream); }
 .x-sec[data-style="dark"] { background: var(--ink); color: var(--cream); }
 .x-sec[data-style="brand"] { background: var(--teal); color: var(--ink); }
